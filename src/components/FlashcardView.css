@@ -1,0 +1,44 @@
+.flashcard-container {
+    width: 100%;
+    height: 260px;
+}
+
+.flashcard {
+    width: 100%;
+    height: 100%;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+.flashcard.front {
+    background: var(--bg-card-front);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.25);
+}
+
+.flashcard-text {
+    margin: auto 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    overflow-y: auto;
+    max-height: 150px;
+    padding: 0 0.5rem;
+}
+
+.front-btn {
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.4);
+}
+
+.front-btn:hover {
+    background: var(--accent-cyan);
+    color: #040711;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
