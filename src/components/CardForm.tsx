@@ -46,7 +46,7 @@ function CardForm({ onAdd }: CardFormProps) {
                     value={back}
                     onChange={(e) => setBack(e.target.value)}
                 />
-                <p className="error-text">{error}</p>
+                {error && <p className="error-text">{error}</p>}
                 <button className="save-new-card-btn" type="submit">
                     Save New Card
                 </button>
