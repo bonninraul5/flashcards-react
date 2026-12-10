@@ -19,3 +19,21 @@
     color: #fff;
     border-color: transparent;
 }
+
+.delete-btn {
+  width: 100%;
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.delete-btn:hover:not(:disabled) {
+  background: var(--accent-danger);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.4);
+}
+
+.delete-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
