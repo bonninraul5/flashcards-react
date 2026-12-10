@@ -3,6 +3,7 @@ import "./App.css";
 import type { FlashCard } from "./types";
 import FlashcardView from "./components/FlashcardView";
 import CardCollection from "./components/CardCollection"
+import CardForm from './components/CardForm';
 
 const initialCards: FlashCard[] = [
   {
@@ -35,6 +36,16 @@ function App() {
     setCurrentIndex(Math.max(0, currentIndex - 1));
   }
 
+  function handleAdd(questionText: string, questionAnswer: string) {
+    const newCard: FlashCard = {
+      id: crypto.randomUUID(),
+      questionText,
+      questionAnswer
+    };
+    setCards([...cards, newCard]);
+    setCurrentIndex(cards.length);
+  }
+
   return (
     <main className="app-container">
       <h1 className="title">Flashcard Quiz App</h1>
@@ -51,6 +62,8 @@ function App() {
         onSelect={setCurrentIndex}
         onDelete={handleDelete}
       />
+
+      <CardForm onAdd={handleAdd}/>
     </main>
   );
 }
