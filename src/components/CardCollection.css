@@ -1,0 +1,21 @@
+.card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.card-list button {
+    width: 100%;
+    background: rgba(59, 130, 246, 0.12);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    font-size: 0.85rem;
+    padding: 0.45rem 0.85rem;
+}
+
+.card-list button:hover,
+.card-list button.active {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet));
+    color: #fff;
+    border-color: transparent;
+}
