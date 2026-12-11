@@ -92,3 +92,15 @@
     color: #ffffff;
     box-shadow: 0 0 15px rgba(139, 92, 246, 0.45);
 }
+
+.inner-container {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.12s ease-out;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.flashcard-container:not(:hover) .inner-container {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
