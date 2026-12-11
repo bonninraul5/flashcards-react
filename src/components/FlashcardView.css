@@ -12,6 +12,7 @@
     height: 100%;
     padding: 1.5rem;
     border-radius: var(--radius-lg);
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;

@@ -21,10 +21,17 @@ function CardCollection({ cards, currentIndex, onSelect, onDelete }: CardCollect
                     onClick={onDelete}
                     disabled={cards.length === 0}
                 >
+                    <svg xmlns="http://w3.org" viewBox="0 0 24 24" className="wastebasket-icon" aria-label="Wastebasket">
+                        <path d="M3 6h18" />
+                        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                        <path d="M10 11v6" />
+                        <path d="M14 11v6" />
+                    </svg>
                     Delete Card
                 </button>
             </div>
-            
+
             <div>
                 <p className="panel-title">All Cards</p>
                 <div className="card-list">
