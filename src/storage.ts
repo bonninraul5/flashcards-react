@@ -13,3 +13,11 @@ export function loadData(fallback: FlashCard[]): FlashCard[] {
         return  fallback;
     }
 }
+
+export function saveData(cards: FlashCard[]): void {
+    try {
+        localStorage.setItem(FLASHCARD_KEY, JSON.stringify(cards));
+    } catch {
+        // Storage full or bloqued: the app still working.
+    }
+}
