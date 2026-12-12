@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import "./App.css";
 import type { FlashCard } from "./types";
+import { loadData } from './storage';
 import FlashcardView from "./components/FlashcardView";
 import CardCollection from "./components/CardCollection"
 import CardForm from './components/CardForm';
@@ -25,7 +26,7 @@ const initialCards: FlashCard[] = [
 
 
 function App() {
-  const [cards, setCards] = useState<FlashCard[]>(initialCards);
+  const [cards, setCards] = useState<FlashCard[]>(() => loadData(initialCards));
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const currentCard = cards[currentIndex];
