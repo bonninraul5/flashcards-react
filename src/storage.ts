@@ -1,6 +1,6 @@
 import type { FlashCard } from './types';
 
-export const FLASHCARD_KEY = 'flashcards';
+export const FLASHCARD_KEY = 'flashcards-react:cards';
 
 export function loadData(fallback: FlashCard[]): FlashCard[] {
     try {
