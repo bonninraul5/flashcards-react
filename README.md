@@ -1,75 +1,57 @@
-# React + TypeScript + Vite
+# Flashcard Quiz App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A flashcard application featuring flip cards. Includes options to add or delete cards, with persistent storage via localStorage.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Flip cards to reveal the answer
+- Browse the card collection and select any card
+- Add new cards with form validation
+- Delete cards with a confirmation modal
+- Cards persist between sessions using `localStorage`
+- 3D tilt effect on hover
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React + TypeScript
+- Vite
+- CSS (custom properties, no UI libraries)
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/bonninraul5/flashcards-react.git
+cd flashcards-react
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Type-checks and builds for production |
+| `npm run preview` | Serves the production build locally |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project structure
 
+```text
+src/
+├── components/
+│   ├── CardCollection.tsx  # Card list and delete button with confirmation modal
+│   ├── CardForm.tsx        # Form to add new cards
+│   └── FlashcardView.tsx   # Flippable card with 3D tilt effect
+├── App.tsx                 # Owns the state (cards and selected index)
+├── storage.ts              # loadData / saveData for localStorage
+├── types.ts                # FlashCard interface
+├── index.css               # Global styles and CSS variables
+└── main.tsx                # Entry point
 ```
+
+## What I learned
+
+- Lifting state up: `App` owns the cards and the selected index; children receive data as props and report user actions through callback props.
+- Using `useEffect` to keep `localStorage` in sync with state, and a lazy `useState` initializer to load saved data on the first render.
+- Using `useRef` with the native `<dialog>` element to open a confirmation modal and set focus on the safe option.
+- Debugging by tracing data step by step, from storage to parsed value to rendered state.
